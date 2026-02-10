@@ -356,7 +356,12 @@ class Command(BaseCommand):
 
             user, created = User.objects.get_or_create(
                 username=user_data["username"],
-                defaults={**user_data, "is_staff": True, "is_active": True},
+                defaults={
+                    **user_data,
+                    "is_staff": True,
+                    "is_active": True,
+                    "is_superuser": role == UserRole.ADMIN,
+                },
             )
 
             if created:
