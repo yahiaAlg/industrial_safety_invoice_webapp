@@ -1828,8 +1828,16 @@ class Command(BaseCommand):
                     amount = remaining / Decimal(str(random.randint(2, 3)))
                     remaining -= amount
 
+                # Parse payment terms (e.g., "30 jours" -> 30) or use default
+                try:
+                    payment_days = int(
+                        "".join(filter(str.isdigit, invoice.payment_terms))
+                    )
+                except (ValueError, AttributeError):
+                    payment_days = 30  # Default
+
                 payment_date = invoice.date_issued + timedelta(
-                    days=random.randint(5, invoice.payment_terms_days + 10)
+                    days=random.randint(5, payment_days + 10)
                 )
 
                 payment = Payment.objects.create(
