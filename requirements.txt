@@ -1,0 +1,8 @@
+Django
+django-import-export
+openpyxl
+Pillow
+python-decouple
+django-extensions
+django-crispy-forms
+crispy-bootstrap5
